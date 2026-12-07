@@ -76,6 +76,15 @@
           "reason": "IS the design-system Card family, forked whole — and this repo already depends on @ai-matrx/design-system, so the fork is the defect. Not collapsible in this session: the local recipe drives spacing off data-size attributes and @container/card-header queries while the package declares density as a prop read from CONTEXT, so the two do not lay out identically; the swap is a visual pass over the seven importers plus a build. Loud and ratcheted: the moment these bodies go, these seven entries FAIL as stale."
         }
       ]
+    },
+    {
+      "name": "formatRelativeTime",
+      "shapeCensus": [
+        {
+          "file": "scripts/check-matrx-packages.mjs",
+          "why": "IS formatRelativeTime capability (line ~232: minutes since an npm dist-tag moved, in a CLI log line). Blocker: the whole script checks npm dist-tags, which stopped moving when @ai-matrx/* went private and source-only on 2026-10-31; it should be retired with this repo move onto the workspace, not re-worded line by line. Re-censused 2026-12-06 pm by package-duplicate-watch (a 2026-12-01 run dropped it as stale; the guard finds it again)."
+        }
+      ]
     }
   ]
 }
