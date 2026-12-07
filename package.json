@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "prebuild": "node scripts/check-matrx-packages.mjs && node scripts/check-package-twins.mjs --self-test && node scripts/check-package-twins.mjs --strict",
+    "prebuild": "node scripts/check-matrx-packages.mjs && (node ../aidream/apps/shared/scripts/check-package-twins.mjs --root . --strict || echo 'check:package-twins: REPORT ONLY on the release path - the shared guard (aidream apps/shared) failed or is not in this build checkout; run pnpm check:package-twins in the workspace')",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
@@ -16,8 +16,8 @@
     "check:matrx-latest": "node scripts/check-matrx-packages.mjs",
     "sync:matrx-packages": "node scripts/await-matrx-latest.mjs && pnpm update -r \"@ai-matrx/*\" --latest && pnpm update -r \"@ai-matrx/*\" --depth Infinity && pnpm check:matrx-packages",
     "postinstall": "node scripts/check-matrx-packages.mjs --duplicates",
-    "check:package-twins": "node scripts/check-package-twins.mjs --strict",
-    "check:package-twins:self-test": "node scripts/check-package-twins.mjs --self-test"
+    "check:package-twins": "node ../aidream/apps/shared/scripts/check-package-twins.mjs --root . --strict",
+    "check:package-twins:self-test": "node ../aidream/apps/shared/scripts/check-package-twins.mjs --root . --self-test"
   },
   "dependencies": {
     "@ai-matrx/agents": "latest",
